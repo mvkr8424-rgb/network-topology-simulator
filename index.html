@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Network Topology Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Network Topology Simulator</h1>
+    <p>Data Communication &amp; Computer Networks — Mini Project</p>
+  </header>
+
+  <main>
+    <!-- Topology Selector Tabs -->
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-topo="Bus">Bus</button>
+      <button class="tab" data-topo="Star">Star</button>
+      <button class="tab" data-topo="Ring">Ring</button>
+      <button class="tab" data-topo="Mesh">Mesh</button>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-wrap">
+      <svg id="canvas" width="100%" viewBox="0 0 680 300"></svg>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="info-grid" id="info-grid"></div>
+
+    <!-- Description -->
+    <p class="desc" id="topo-desc"></p>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn" id="send-btn">&#9654; Send Packet</button>
+      <button class="btn danger" id="fail-btn">&#9888; Toggle Node Failure</button>
+      <label>
+        Speed:
+        <input type="range" min="1" max="5" value="3" id="speed-slider" />
+      </label>
+      <span id="fail-badge"></span>
+    </div>
+
+    <p id="fail-info"></p>
+
+    <!-- Legend -->
+    <div class="legend">
+      <span><span class="dot active-dot"></span> Active Node</span>
+      <span><span class="dot failed-dot"></span> Failed Node</span>
+      <span><span class="dot packet-dot"></span> Packet</span>
+    </div>
+  </main>
+
+  <script src="topologies.js"></script>
+  <script src="draw.js"></script>
+  <script src="animate.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
